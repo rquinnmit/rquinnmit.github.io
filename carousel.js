@@ -6,7 +6,8 @@
  * decision, read from the track's --per-page custom property, so the
  * breakpoints live in one place. A resize re-measures the page width and
  * rebuilds the dots only when the count changes, so a phone's address bar
- * appearing does not snap the list back to its first page. Autoplay advances
+ * appearing does not snap the list back to its first page. Keyboard focus on
+ * a card brings that card's page into view. Autoplay advances
  * every six seconds, pauses while the pointer or keyboard focus is on the
  * track or the tab is hidden, and never runs under prefers-reduced-motion.
  */
@@ -58,6 +59,7 @@
     function start() {
         stop();
         if (reduced.matches || document.hidden) return;
+        if (track.matches(':hover') || track.querySelector(':focus-visible')) return;
         timer = setInterval(() => goTo(current + 1), AUTO_MS);
     }
 
@@ -77,7 +79,11 @@
 
     track.addEventListener('mouseenter', stop);
     track.addEventListener('mouseleave', start);
-    track.addEventListener('focusin', stop);
+    track.addEventListener('focusin', (event) => {
+        stop();
+        const page = Math.floor(cards.indexOf(event.target.closest('.carousel-card')) / perPage);
+        if (page !== current) goTo(page);
+    });
     track.addEventListener('focusout', (event) => {
         if (!track.contains(event.relatedTarget)) start();
     });

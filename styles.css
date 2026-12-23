@@ -128,7 +128,9 @@ a:hover { color: var(--accent); }
 
 .links-row a { font-weight: 700; }
 
-@media (max-width: 600px) {
+/* 720px, not 600px: beside the photo, the five links need a viewport of about
+   710px to stay on one line. */
+@media (max-width: 720px) {
     .header {
         flex-direction: column;
         gap: 20px;
@@ -329,12 +331,15 @@ a:hover { color: var(--accent); }
 }
 
 /* ── reading list ── */
-/* The wrapper clips the track to one page. Its top and bottom padding, with
-   matching negative margins, let a hovered card's 3px lift and its shadow
-   paint instead of being cut off at the wrapper's edge. */
+/* The wrapper clips the track to one page. clip, not hidden: a hidden box still
+   scrolls when an off-page card takes focus, which carried the controls out of
+   view; hidden is the fallback for browsers without clip. Its top and bottom
+   padding, with matching negative margins, let a hovered card's 3px lift and
+   its shadow paint instead of being cut off at the wrapper's edge. */
 .carousel-wrapper {
     position: relative;
     overflow: hidden;
+    overflow: clip;
     margin: -4px 0 -30px;
     padding: 4px 0 30px;
 }
