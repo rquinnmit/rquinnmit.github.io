@@ -28,7 +28,7 @@ Rules checked
   !important, and defines --per-page for the carousel.
 - music/index.html still redirects to diffusiondj.com, and there is no
   .nojekyll: without Jekyll, Pages serves dot-directories, which would
-  publish .claude/CLAUDE.md.
+  publish .agents/AGENTS.md.
 """
 from __future__ import annotations
 
@@ -288,7 +288,7 @@ def check_repo_files() -> None:
     if not stub.is_file() or "https://diffusiondj.com/" not in stub.read_text():
         flag("music/index.html", "the redirect stub to diffusiondj.com must stay")
     if (ROOT / ".nojekyll").is_file():
-        flag(".nojekyll", "must not exist here: without Jekyll, Pages serves .claude/CLAUDE.md")
+        flag(".nojekyll", "must not exist here: without Jekyll, Pages serves .agents/AGENTS.md")
 
 
 def main() -> int:

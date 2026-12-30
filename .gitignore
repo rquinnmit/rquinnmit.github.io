@@ -4,9 +4,9 @@
 # these would publish them at rquinnmit.github.io/docs/...
 docs/
 
-# Claude Code instructions live at .claude/CLAUDE.md, not the repo root. Pages
-# serves whatever is in the branch, so a root CLAUDE.md gets published at
-# rquinnmit.github.io/CLAUDE.md — dot-directories are not served.
+# Agent instructions live at .agents/AGENTS.md, not the repo root. Pages
+# serves whatever is in the branch, so a root CLAUDE.md or AGENTS.md gets published at
+# rquinnmit.github.io/ — dot-directories are not served.
 /CLAUDE.md
 
 # Playwright MCP dumps page snapshots here, one file per capture. They are

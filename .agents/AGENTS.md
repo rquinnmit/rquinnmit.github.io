@@ -79,5 +79,5 @@ publish planning artifacts and agent instructions at the site root.
 
 Keep the repository without a `.nojekyll` file; never add one. Jekyll is what
 keeps dot-directories off the site; verified 2026-09-07 that with `.nojekyll`
-present Pages served `.claude/CLAUDE.md` at the site root (only `.github/`
+present Pages served dot-directories such as `.claude/CLAUDE.md` at the site root (only `.github/`
 stays withheld). The checker fails if the file appears.
